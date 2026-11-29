@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+*.log
+.env copy
+.env.* copy
+
+.env copy
+.env.* copy
+* copy.env
