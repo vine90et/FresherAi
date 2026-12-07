@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const moduleSchame = new mongoose.Schema({
+const moduleSchema = new mongoose.Schema({
     title:{
         type: String,
         required: true,
@@ -52,7 +52,7 @@ const roadmapSchema = new mongoose.Schema({
     },
     level:{
         type: String,
-        enum: ["Beginner", "Interediate", "Advanced"],
+        enum: ["Beginner", "Intermediate", "Advanced"],
         required: true
     },
     modules:{
@@ -63,4 +63,4 @@ const roadmapSchema = new mongoose.Schema({
 
 const Roadmap = mongoose.model("Roadmap", roadmapSchema)
 
-export default Roadmap
+export default Roadmap;

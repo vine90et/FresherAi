@@ -12,6 +12,7 @@ import ResumeBuilder from './Pages/ResumeBuilder'
 import InterviewStart from './Pages/InterviewStart'
 import InterviewReport from './Pages/InterviewReport'
 import InterviewPage from './Pages/InterviewPage'
+import Roadmap from './Pages/Roadmap'
 
 const App = () => {
   const[user, setUser] = useState(null);
@@ -87,6 +88,13 @@ const App = () => {
         <Route path='/interview/:id/report' element={
           user ?
           <InterviewReport  user={user} setUser={setUser} /> 
+          : <Navigate to="/" replace />
+            
+        } 
+        />
+        <Route path='/roadmap' element={
+          user ?
+          <Roadmap  user={user} setUser={setUser} /> 
           : <Navigate to="/" replace />
             
         } 
