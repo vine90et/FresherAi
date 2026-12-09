@@ -12,7 +12,7 @@ export const startInterview = async (req, res) => {
             resume = {},
         } = req.body;
 
-        if (!type && !role) return res.status(400).json({
+        if (!type || !role) return res.status(400).json({
             success: false,
             message: "type and role are required"
         })
@@ -66,7 +66,7 @@ export const submitAnswer = async (req, res) => {
         const userId = req.headers["x-user-id"]
         const { interviewId, answer } = req.body;
 
-        if (!answer && !interviewId) {
+        if (!answer || !interviewId) {
             return res.status(400).json({
                 success: false,
                 message: "Interview Id and answers are required "
@@ -86,7 +86,7 @@ export const submitAnswer = async (req, res) => {
         }
 
         if (interview.status === "completed") {
-            return res.staus(400).json({
+            return res.status(400).json({
                 success: false,
                 message: "Interview already completed"
             })
@@ -116,7 +116,6 @@ export const submitAnswer = async (req, res) => {
             type: interview.type,
             questions: interview.questions
         })
-        console.log("GRAPH FEEDBACK RESULT:", result);
         currentQuestion.feedback = result.feedback
 
         interview.currentQuestion++;
@@ -124,25 +123,25 @@ export const submitAnswer = async (req, res) => {
         if (completed) {
             interview.status = "completed";
 
-            interview.overallScore = result.report.overallScore;
+            interview.overallScore = result.report.overallScore ?? 0;
 
-            interview.summary = result.report.summary;
+            interview.summary = result.report.summary ?? "";
 
-            interview.strength = result.report.strength;
+            interview.strengths = result.report.strengths ?? result.report.strength ?? [];
 
-            interview.weaknesses = result.report.weaknesses;
+            interview.weaknesses = result.report.weaknesses ?? result.report.weakness ?? [];
 
-            interview.recommendation = result.report.recommendation
+            interview.recommendations = result.report.recommendations ?? result.report.recommendation ?? [];
 
-            await interview.save()
-            await redis.del(`interview:${userId}`)
+            await interview.save();
+            await redis.del(`interview:${userId}`);
 
             return res.status(200).json({
                 success: true,
                 completed: true,
                 feedback: result.feedback,
                 interview
-            })
+            });
         }
 
         await interview.save();

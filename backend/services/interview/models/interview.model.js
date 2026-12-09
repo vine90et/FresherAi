@@ -102,7 +102,7 @@ const interviewSchema = new mongoose.Schema({
         type: Number,
         default: 0,
     },
-    strength:{
+    strengths:{
         type:[String],
         default: [],
     },
@@ -110,7 +110,7 @@ const interviewSchema = new mongoose.Schema({
         type:[String],
         default: []
     },
-    recommendation:{
+    recommendations:{
         type: [String],
         default: []
     },

@@ -125,6 +125,8 @@ const Scorer = ({ user, setUser }) => {
     } catch (error) {
       console.log(error);
       alert("Uploading failed");
+    }finally{
+      setLoading(false)
     }
   };
 

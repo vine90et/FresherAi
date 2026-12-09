@@ -43,7 +43,7 @@ const Step3Report = ({ user, setUser, report }) => {
   const questions = report.questions ?? [];
   const strengths = report.strengths ?? [];
   const weaknesses = report.weaknesses ?? [];
-  const recommendations = report.recomendations ?? [];
+  const recommendations = report.recommendations ?? [];
 
   return (
     <div className="min-h-screen bg-zinc-100 p-3 sm:p-5">
@@ -245,11 +245,13 @@ const Step3Report = ({ user, setUser, report }) => {
           <div className="mt-5 rounded-2xl border border-white/10 bg-[#17181E] p-6">
             <h3 className="text-lg font-semibold text-white">
               Recommendations
+              {console.log(recommendations.length)}
             </h3>
 
             <div className="mt-5 space-y-3">
               {recommendations.length > 0 ? (
                 recommendations.map((recommendation, index) => (
+                  
                   <div
                     key={index}
                     className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/[0.03] p-4"

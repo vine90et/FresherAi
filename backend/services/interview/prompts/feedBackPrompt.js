@@ -147,7 +147,7 @@ Example
   "correctness":87,
   "clarity":82,
   "relevance":86,
-  "detail":78,
+  "details":78,
   "efficiency":80,
   "communication":85,
   "problemSolving":83,

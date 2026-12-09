@@ -7,7 +7,7 @@ const BASE_URL = "https://www.googleapis.com/youtube/v3/search";
 
 const searchVideo = async (topic) => {
     try {
-        let query = `Virtual Code ${topic}`;
+        let query = `Chai aur Code ${topic} tutorial`;
 
         let { data } = await axios.get(BASE_URL, {
             params: {

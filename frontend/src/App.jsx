@@ -13,6 +13,7 @@ import InterviewStart from './Pages/InterviewStart'
 import InterviewReport from './Pages/InterviewReport'
 import InterviewPage from './Pages/InterviewPage'
 import Roadmap from './Pages/Roadmap'
+import Billing from './Pages/Billing'
 
 const App = () => {
   const[user, setUser] = useState(null);
@@ -95,6 +96,13 @@ const App = () => {
         <Route path='/roadmap' element={
           user ?
           <Roadmap  user={user} setUser={setUser} /> 
+          : <Navigate to="/" replace />
+            
+        } 
+        />
+        <Route path='/billing' element={
+          user ?
+          <Billing user={user} setUser={setUser} /> 
           : <Navigate to="/" replace />
             
         } 

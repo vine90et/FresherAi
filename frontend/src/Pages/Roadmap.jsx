@@ -25,10 +25,6 @@ const Roadmap = ({user, setUser}) => {
 
     const {resume} = useSelector((state)=> state.resume)
 
-    useEffect(()=>{
-      getAllRoadmaps()
-    }, [])
-    
     const getAllRoadmaps = async()=>{
         setHistoryLoading(false)
         try {
@@ -40,6 +36,10 @@ const Roadmap = ({user, setUser}) => {
           setHistoryLoading(false)
         }
       }
+
+    useEffect(()=>{
+      getAllRoadmaps()
+    }, [])
 
     const handleGenerate = async()=>{
       if(!role.trim() || loading) return;
@@ -109,7 +109,7 @@ const Roadmap = ({user, setUser}) => {
             </span>
 
             <span className="hidden rounded bg-black/5 px-1.5 py-0.5 text-[10px] text-black/50 sm:block">
-              Resume Builder
+              Roadmap Builder
             </span>
           </div>
 

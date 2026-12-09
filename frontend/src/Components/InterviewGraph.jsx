@@ -91,7 +91,7 @@ const InterviewGraph = ({
 }) => {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-
+            {console.log(technicalData)}
             <RadarCard
                 title={`Technical Interviews (${technicalCount})`}
                 data={technicalData}

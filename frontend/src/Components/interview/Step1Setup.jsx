@@ -135,11 +135,11 @@ const Step1Setup = ({user, setUser}) => {
                             Target Role
                         </label>
                         <div className='mt-1.5 relative '>
-                            <FiBriefcase className='absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 ' size={14} />
+                            <FiBriefcase className='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 ' size={14} />
                             <input 
                             type="text" 
                             placeholder='Backend Developer'
-                            className='w-full h-11 rounded-xl bg-[#17181E] border border-white/10 pl-10 pr-4 text-sm text-white outline-none focus:border-white/30 transition ' 
+                            className='w-full h-11 rounded-xl bg-[#17181E] placeholder:text-zinc-600 border border-white/10 pl-10 pr-4 text-sm text-white outline-none focus:border-white/30 transition ' 
                             onChange={(e)=>setRole(e.target.value)}
                             value={role}
                             />
