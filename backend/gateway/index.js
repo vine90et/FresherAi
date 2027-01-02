@@ -13,11 +13,7 @@ const app = express();
 app.use(express.json());
 
 app.use(cors({
-<<<<<<< HEAD
-    origin: process.env.FRONTEND_URL,
-=======
-    origin:  process.env.CLIENT_URL || "http://localhost:5173",
->>>>>>> 5b561e6e2d7f87a8d144cf93e37f342b710405a8
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true
 }))
 

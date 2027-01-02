@@ -31,7 +31,7 @@ export const GoogleAuth = async(req, res)=>{
         }),"EX",7*24*60*60)
 
         res.cookie("session", sessionId, {
-            httponly: true,
+            httpOnly: true,
             secure: true,
             sameSite: "none",
             maxAge: 7*24*60*60*1000
@@ -50,7 +50,7 @@ export const logout = async(req, res)=>{
             await redis.del(`session:${sessionId}`)
         }
         res.clearCookie("session",{
-            httponly: true,
+            httpOnly: true,
             secure: true,
             sameSite: "none",
         })
